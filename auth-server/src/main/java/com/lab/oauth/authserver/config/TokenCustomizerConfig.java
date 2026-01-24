@@ -23,8 +23,6 @@ public class TokenCustomizerConfig {
                     .map(a -> a.substring("SCOPE_".length()))
                     .collect(Collectors.toSet());
 
-            // ✅ DON'T override "scope"
-            // ✅ Put extra info in a separate claim
             context.getClaims().claim("dept_scopes", scopes);
         };
     }

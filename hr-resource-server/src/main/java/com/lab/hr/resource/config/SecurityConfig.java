@@ -14,13 +14,11 @@ public class SecurityConfig {
         http
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
-                        // ✅ health should be public (no token)
+
                         .requestMatchers("/hr/health").permitAll()
 
-                        // ✅ only HR scope can access info
                         .requestMatchers("/hr/info").hasAuthority("SCOPE_hr")
 
-                        // ✅ anything else must be authenticated
                         .anyRequest().authenticated()
                 )
                 .oauth2ResourceServer(oauth2 -> oauth2.jwt(Customizer.withDefaults()));

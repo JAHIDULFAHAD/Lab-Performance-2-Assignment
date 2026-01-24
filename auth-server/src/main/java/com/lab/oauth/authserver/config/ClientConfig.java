@@ -23,18 +23,14 @@ public class ClientConfig {
                 .clientSecret(encoder.encode("lab-secret"))
                 .clientAuthenticationMethod(ClientAuthenticationMethod.CLIENT_SECRET_BASIC)
 
-                // ✅ Authorization Code + Refresh
                 .authorizationGrantType(AuthorizationGrantType.AUTHORIZATION_CODE)
                 .authorizationGrantType(AuthorizationGrantType.REFRESH_TOKEN)
 
-                // ✅ Postman redirect
                 .redirectUri("https://oauth.pstmn.io/v1/callback")
 
-                // ✅ scopes
                 .scope("hr")
                 .scope("finance")
 
-                // ✅ PKCE not required
                 .clientSettings(ClientSettings.builder()
                         .requireProofKey(false)
                         .build())
